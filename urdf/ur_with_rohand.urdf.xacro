@@ -64,7 +64,7 @@
        that with the wrist approach direction. Tune rohand_mount_* if your
        physical mount differs. -->
   <xacro:arg name="rohand_mount_xyz" default="0 0 0"/>
-  <xacro:arg name="rohand_mount_rpy" default="0 1.5707963267948966 0"/>
+  <xacro:arg name="rohand_mount_rpy" default="0 0 3.141592653589793"/>
   <xacro:arg name="rohand_tcp_xyz" default="0 0 0"/>
   <xacro:arg name="rohand_tcp_rpy" default="0 0 0"/>
 

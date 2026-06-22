@@ -92,7 +92,7 @@
     script_command_port:=50004
     trajectory_port:=50003
     non_blocking_read:=true
-    keep_alive_count:=2"
+    robot_receive_timeout:=0.04"
 
     >
 
@@ -138,7 +138,7 @@
         script_command_port="${script_command_port}"
         trajectory_port="${trajectory_port}"
         non_blocking_read="${non_blocking_read}"
-        keep_alive_count="${keep_alive_count}"
+        robot_receive_timeout="${robot_receive_timeout}"
         />
     </xacro:if>
 
