@@ -19,7 +19,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             "rohand_mount_rpy",
-            default_value="0 0 3.141592653589793",
+            default_value="141592653589793 0 3.141592653589793",
             description="Rotation (rpy) from the arm flange frame to the hand base_link.",
         ),
         DeclareLaunchArgument(

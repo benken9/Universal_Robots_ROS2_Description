@@ -38,7 +38,7 @@
        default="0 0 0"
        description="Translation from the arm flange frame to the hand base_link." />
   <arg name="rohand_mount_rpy"
-       default="0 0 3.141592653589793"
+       default="3.141592653589793 0 3.141592653589793"
        description="Rotation (rpy) from the arm flange frame to the hand base_link." />
   <arg name="rohand_tcp_xyz"
        default="0 0 0"
