@@ -1,17 +1,18 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://wiki.ros.org/xacro" name="$(arg name)">
   <!--
-    UR arm (default ur5e) with the ROHand dexterous hand mounted on tool0.
+    UR arm (default ur5e) with the ROHand dexterous hand mounted on flange.
 
     This mirrors ur.urdf.xacro but additionally includes the ROHand macro and
-    attaches it to the arm's tool0 frame. The hand mount transform is exposed
-    through the rohand_mount_* args so it can be tuned without editing this file.
+    attaches it to the arm's flange frame (per UR ROS 2 documentation). The hand
+    mount transform is exposed through the rohand_mount_* args so it can be tuned
+    without editing this file.
   -->
   <xacro:arg name="name" default="ur"/>
 
-  <!-- import the arm and hand macros -->
+  <!-- import the arm macro and the ROHand end-effector macro (from rohand pkg) -->
   <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
-  <xacro:include filename="$(find ur_description)/urdf/rohand_right_macro.xacro"/>
+  <xacro:include filename="$(find rohand)/urdf/rohand_right.xacro"/>
 
   <!-- possible 'ur_type' values: ur3, ur5, ur10, ur3e, ur5e, ur7e, ur10e, ur12e, ur16e, ur8long, ur15, ur18, ur20, ur30 -->
   <xacro:arg name="ur_type" default="ur5e"/>
@@ -57,12 +58,15 @@
   <xacro:arg name="sim_ignition" default="false" />
   <xacro:arg name="simulation_controllers" default="" />
 
-  <!-- ROHand mount transform from wrist_3_link to the hand base_link.
-       The hand's fingers extend along its own -X axis; a pitch of +pi/2 aligns
-       that with the arm's tool approach axis (wrist_3 +Z) so the hand points
-       straight out of the wrist. -->
+  <!-- ROHand mount transform from flange to the hand base_link.
+       Per UR ROS 2 docs, end-effectors attach to flange (not tool0).
+       The hand's fingers extend along its own -X axis; the default rpy aligns
+       that with the wrist approach direction. Tune rohand_mount_* if your
+       physical mount differs. -->
   <xacro:arg name="rohand_mount_xyz" default="0 0 0"/>
   <xacro:arg name="rohand_mount_rpy" default="0 1.5707963267948966 0"/>
+  <xacro:arg name="rohand_tcp_xyz" default="0 0 0"/>
+  <xacro:arg name="rohand_tcp_rpy" default="0 0 0"/>
 
   <!-- initial position for simulations (Fake Hardware, Gazebo, Ignition) -->
   <xacro:arg name="initial_positions_file" default="$(find ur_description)/config/initial_positions.yaml"/>
@@ -114,8 +118,12 @@
     <origin xyz="0 0 0" rpy="0 0 0" />          <!-- position robot in the world -->
   </xacro:ur_robot>
 
-  <!-- ROHand mounted on the arm's wrist_3_link -->
-  <xacro:rohand_right prefix="$(arg tf_prefix)rohand_" parent="$(arg tf_prefix)wrist_3_link">
+  <!-- ROHand mounted on the arm's flange frame (UR ROS 2 end-effector convention) -->
+  <xacro:rohand_right
+    prefix="$(arg tf_prefix)rohand_"
+    connected_to="$(arg tf_prefix)flange"
+    tcp_xyz="$(arg rohand_tcp_xyz)"
+    tcp_rpy="$(arg rohand_tcp_rpy)">
     <origin xyz="$(arg rohand_mount_xyz)" rpy="$(arg rohand_mount_rpy)" />
   </xacro:rohand_right>
 

@@ -15,12 +15,22 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "rohand_mount_xyz",
             default_value="0 0 0",
-            description="Translation from the arm wrist_3_link to the hand base_link.",
+            description="Translation from the arm flange frame to the hand base_link.",
         ),
         DeclareLaunchArgument(
             "rohand_mount_rpy",
-            default_value="0 1.5707963267948966 0",
-            description="Rotation (rpy) from the arm wrist_3_link to the hand base_link.",
+            default_value="0 0 3.141592653589793",
+            description="Rotation (rpy) from the arm flange frame to the hand base_link.",
+        ),
+        DeclareLaunchArgument(
+            "rohand_tcp_xyz",
+            default_value="0 0 0",
+            description="Translation from the hand base_link to the TCP frame.",
+        ),
+        DeclareLaunchArgument(
+            "rohand_tcp_rpy",
+            default_value="0 0 0",
+            description="Rotation (rpy) from the hand base_link to the TCP frame.",
         ),
     ]
 
@@ -41,6 +51,8 @@ def generate_launch_description():
                     "ur_type": LaunchConfiguration("ur_type"),
                     "rohand_mount_xyz": LaunchConfiguration("rohand_mount_xyz"),
                     "rohand_mount_rpy": LaunchConfiguration("rohand_mount_rpy"),
+                    "rohand_tcp_xyz": LaunchConfiguration("rohand_tcp_xyz"),
+                    "rohand_tcp_rpy": LaunchConfiguration("rohand_tcp_rpy"),
                 }.items(),
             )
         ]

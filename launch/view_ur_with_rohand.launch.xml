@@ -36,10 +36,16 @@
         description="The gain for the position controller in the safety controller." />
   <arg name="rohand_mount_xyz"
        default="0 0 0"
-       description="Translation from the arm wrist_3_link to the hand base_link." />
+       description="Translation from the arm flange frame to the hand base_link." />
   <arg name="rohand_mount_rpy"
        default="0 1.5707963267948966 0"
-       description="Rotation (rpy) from the arm wrist_3_link to the hand base_link." />
+       description="Rotation (rpy) from the arm flange frame to the hand base_link." />
+  <arg name="rohand_tcp_xyz"
+       default="0 0 0"
+       description="Translation from the hand base_link to the TCP frame." />
+  <arg name="rohand_tcp_rpy"
+       default="0 0 0"
+       description="Rotation (rpy) from the hand base_link to the TCP frame." />
 
   <!-- The GUI exposes every joint; its raw output is corrected by the coupling
        node below so the ROHand's four-bar linkage stays consistent. Drive the
@@ -48,7 +54,7 @@
     <remap from="joint_states" to="gui_joint_states" />
   </node>
   <!-- Resolve the ROHand coupled-linkage joints (mirrors rohand_ros2_pkg). -->
-  <node pkg="ur_description" exec="rohand_coupling_node.py" output="screen">
+  <node pkg="rohand" exec="rohand_coupling_node" output="screen">
     <param name="tf_prefix" value="$(var tf_prefix)rohand_" />
     <param name="input_topic" value="gui_joint_states" />
     <param name="output_topic" value="joint_states" />
@@ -63,6 +69,8 @@
       safety_k_position:=$(var safety_k_position)
       tf_prefix:=$(var tf_prefix)
       rohand_mount_xyz:=&quot;$(var rohand_mount_xyz)&quot;
-      rohand_mount_rpy:=&quot;$(var rohand_mount_rpy)&quot;')"/>
+      rohand_mount_rpy:=&quot;$(var rohand_mount_rpy)&quot;
+      rohand_tcp_xyz:=&quot;$(var rohand_tcp_xyz)&quot;
+      rohand_tcp_rpy:=&quot;$(var rohand_tcp_rpy)&quot;')"/>
   </node>
 </launch>

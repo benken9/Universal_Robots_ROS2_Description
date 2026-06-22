@@ -8,12 +8,6 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
-# ROHand coupling helper node (resolves the hand's coupled-linkage joints).
-install(
-  PROGRAMS scripts/rohand_coupling_node.py
-  DESTINATION lib/${PROJECT_NAME}
-)
-
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
 
 
