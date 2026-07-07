@@ -118,10 +118,10 @@
     <origin xyz="0 0 0" rpy="0 0 0" />          <!-- position robot in the world -->
   </xacro:ur_robot>
 
-  <!-- ROHand mounted on the arm's flange frame (UR ROS 2 end-effector convention) -->
+  <!-- ROHand mounted on the arm tool_mount frame (standard EE plugin mount) -->
   <xacro:rohand_right
     prefix="$(arg tf_prefix)rohand_"
-    connected_to="$(arg tf_prefix)flange"
+    connected_to="$(arg tf_prefix)tool_mount"
     tcp_xyz="$(arg rohand_tcp_xyz)"
     tcp_rpy="$(arg rohand_tcp_rpy)">
     <origin xyz="$(arg rohand_mount_xyz)" rpy="$(arg rohand_mount_rpy)" />

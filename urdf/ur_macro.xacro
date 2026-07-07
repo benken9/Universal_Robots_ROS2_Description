@@ -458,6 +458,14 @@
       <origin xyz="0 0 0" rpy="0 ${-pi/2.0} ${-pi/2.0}" />
     </joint>
 
+    <!-- Standard tool_mount alias of flange for EE plugin composition -->
+    <link name="${tf_prefix}tool_mount"/>
+    <joint name="${tf_prefix}flange-tool_mount" type="fixed">
+      <parent link="${tf_prefix}flange"/>
+      <child link="${tf_prefix}tool_mount"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
     <!-- ROS-Industrial 'tool0' frame - all-zeros tool frame -->
     <link name="${tf_prefix}tool0"/>
     <joint name="${tf_prefix}flange-tool0" type="fixed">
